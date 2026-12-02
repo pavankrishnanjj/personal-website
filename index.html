@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pavan Krishnan J J — AI Engineer</title>
+  <meta name="description" content="Portfolio of Pavan Krishnan J J, B.Tech CSE student at Amal Jyothi College of Engineering, building with machine learning, Python and the web.">
+  <meta property="og:title" content="Pavan Krishnan J J — AI Engineer">
+  <meta property="og:description" content="CSE student building ML projects and web apps. Open to AI/ML internships.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2307080d'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='16' text-anchor='middle' fill='%2322d3ee'%3Ep/%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Scroll effects: progress bar, colour glow, section dots -->
+  <div class="scroll-progress" id="scroll-progress"></div>
+  <div class="ambient" id="ambient"></div>
+  <div class="side-dots" id="side-dots"></div>
+
+  <!-- Navbar -->
+  <header class="navbar" id="navbar">
+    <a href="#home" class="logo" id="logo"></a>
+    <nav id="nav-links">
+      <a href="#about">About</a>
+      <a href="#stack">Stack</a>
+      <a href="#process">Process</a>
+      <a href="#projects">Projects</a>
+      <a href="#journey">Journey</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-right">
+      <button class="icon-btn" id="edit-btn" title="Edit my details">✎</button>
+      <a href="#contact" class="btn small">Let's talk</a>
+      <button class="icon-btn" id="menu-btn" title="Menu">☰</button>
+    </div>
+  </header>
+
+  <!-- Hero with neural network canvas -->
+  <section id="home" class="hero">
+    <canvas id="network"></canvas>
+    <div class="hero-content" id="hero-content">
+      <div class="badge"><span class="dot"></span> <span id="status-text"></span></div>
+      <h1 id="hero-name"></h1>
+      <p class="role mono">&gt; <span id="typed"></span><span class="cursor">_</span></p>
+      <p class="tagline" id="tagline"></p>
+      <div class="hero-buttons">
+        <a href="#projects" class="btn">View projects</a>
+        <a href="#" class="btn ghost" id="github-btn" target="_blank">GitHub ↗</a>
+      </div>
+      <div class="stats" id="stats"></div>
+    </div>
+    <a href="#about" class="scroll-hint mono">scroll ↓</a>
+  </section>
+
+  <!-- Text bands that slide as you scroll -->
+  <div class="marquee">
+    <div class="marquee-row" id="marquee-1"></div>
+    <div class="marquee-row outline" id="marquee-2"></div>
+  </div>
+
+  <!-- About -->
+  <section id="about" class="section">
+    <p class="label mono">01 / about</p>
+    <h2>Building intelligent systems, one model at a time.</h2>
+    <div class="about-grid">
+      <div>
+        <p class="about-text" id="about-text"></p>
+        <div class="interests" id="interests"></div>
+      </div>
+      <div class="terminal">
+        <div class="terminal-bar"><span></span><span></span><span></span><p class="mono">profile.py</p></div>
+        <pre class="mono" id="terminal-code"></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tech stack -->
+  <section id="stack" class="section">
+    <p class="label mono">02 / tech stack</p>
+    <h2>Tools I work with</h2>
+    <div class="stack-grid" id="stack-grid"></div>
+  </section>
+
+  <!-- Process: pinned while you scroll, the model "trains" -->
+  <section id="process" class="process">
+    <div class="process-sticky">
+      <div class="process-left">
+        <p class="label mono">03 / process</p>
+        <h2 class="process-title">From raw data to a deployed model</h2>
+        <div class="steps" id="steps"></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-head mono">
+          <span>training_run.log</span>
+          <span id="epoch">epoch 0/50</span>
+        </div>
+        <svg viewBox="0 0 400 220" class="chart">
+          <g class="grid-lines">
+            <line x1="30" y1="20" x2="390" y2="20"/>
+            <line x1="30" y1="70" x2="390" y2="70"/>
+            <line x1="30" y1="120" x2="390" y2="120"/>
+            <line x1="30" y1="170" x2="390" y2="170"/>
+            <line x1="30" y1="200" x2="390" y2="200"/>
+          </g>
+          <path id="loss-path" class="loss-line"/>
+          <path id="acc-path" class="acc-line"/>
+          <circle id="loss-dot" r="4" class="loss-dot"/>
+          <circle id="acc-dot" r="4" class="acc-dot"/>
+        </svg>
+        <div class="chart-stats mono">
+          <div><span class="key loss-key"></span>loss <b id="loss-val">2.300</b></div>
+          <div><span class="key acc-key"></span>accuracy <b id="acc-val">10.0%</b></div>
+        </div>
+        <div class="process-bar"><div id="process-fill"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects" class="section">
+    <p class="label mono">04 / projects</p>
+    <h2>Selected work</h2>
+    <div class="filters" id="filters"></div>
+    <div class="projects-grid" id="projects-grid"></div>
+  </section>
+
+  <!-- Journey -->
+  <section id="journey" class="section">
+    <p class="label mono">05 / journey</p>
+    <h2>Education &amp; milestones</h2>
+    <div class="timeline" id="timeline"></div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="section">
+    <p class="label mono">06 / contact</p>
+    <div class="contact-card">
+      <div>
+        <h2>Let's build something intelligent.</h2>
+        <p class="muted">Open to AI/ML internships, research collaborations and interesting projects.</p>
+        <div class="contact-links" id="contact-links"></div>
+      </div>
+      <form id="contact-form" novalidate>
+        <input type="text" id="c-name" placeholder="Name">
+        <input type="email" id="c-email" placeholder="Email">
+        <textarea id="c-message" rows="5" placeholder="Tell me about your project"></textarea>
+        <button type="submit" class="btn">Send message →</button>
+        <p id="form-status" class="mono"></p>
+      </form>
+    </div>
+  </section>
+
+  <footer id="footer" class="mono"></footer>
+
+  <button id="top-btn" title="Back to top">↑</button>
+
+  <!-- Edit panel (saved in this browser only) -->
+  <div class="overlay" id="overlay">
+    <div class="panel">
+      <h3>Edit details</h3>
+      <label>Full name <input type="text" id="e-name"></label>
+      <label>Tagline <input type="text" id="e-tagline"></label>
+      <label>About <textarea id="e-about" rows="4"></textarea></label>
+      <label>Email <input type="email" id="e-email"></label>
+      <label>GitHub <input type="text" id="e-github"></label>
+      <label>LinkedIn <input type="text" id="e-linkedin"></label>
+
+      <h4>Add a project</h4>
+      <label>Title <input type="text" id="p-title"></label>
+      <label>Description <input type="text" id="p-desc"></label>
+      <label>Tech (comma separated) <input type="text" id="p-tags" placeholder="Python, PyTorch"></label>
+      <label>Category <input type="text" id="p-cat" placeholder="NLP / Vision / Web"></label>
+      <label>Link <input type="text" id="p-link"></label>
+
+      <div class="panel-buttons">
+        <button class="btn" id="save-btn">Save</button>
+        <button class="btn ghost" id="reset-btn">Reset</button>
+        <button class="btn ghost" id="close-btn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast mono" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
